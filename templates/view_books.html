@@ -1,0 +1,77 @@
+
+
+{% extends 'base.html' %}
+{% block title %}All Books{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">All Books</h2>
+
+    <form method="GET" action="{{ url_for('view_books') }}" class="d-flex" style="max-width: 400px;">
+      <input type="text" name="q" value="{{ q }}" class="form-control me-2" placeholder="Search title, author, ISBN...">
+      <button type="submit" class="btn btn-primary">Search</button>
+      {% if q %}
+        <a href="{{ url_for('view_books') }}" class="btn btn-outline-secondary ms-2">Clear</a>
+      {% endif %}
+    </form>
+  </div>
+
+  {% if books %}
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover table-striped mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>ISBN</th>
+              <th>Category</th>
+              <th class="text-center">Available</th>
+              <th class="text-center">Total</th>
+              <th>Author</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for book in books %}
+            <tr>
+              <td>{{ book[0] }}</td>
+              <td class="fw-bold">{{ book[1] }}</td>
+              <td>{{ book[2] }}</td>
+              <td><span class="badge bg-info text-dark">{{ book[3] or 'Uncategorized' }}</span></td>
+              <td class="text-center">
+                {% if book[4] > 0 %}
+                  <span class="badge bg-success">{{ book[4] }}</span>
+                {% else %}
+                  <span class="badge bg-danger">0</span>
+                {% endif %}
+              </td>
+              <td class="text-center">{{ book[5] }}</td>
+              <td>{{ book[6] }}</td>
+              <td class="text-center">
+                {% if book[4] > 0 %}
+                  <form method="POST" action="{{ url_for('borrow_book') }}" style="display:inline;">
+                    <input type="hidden" name="book_id" value="{{ book[0] }}">
+                    <input type="hidden" name="user_id" value="{{ session.get('user_id') }}">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Borrow</button>
+                  </form>
+                {% else %}
+                  <button class="btn btn-sm btn-secondary" disabled>Out of Stock</button>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% else %}
+    <div class="alert alert-warning text-center mt-4">
+      No books found{% if q %} for "{{ q }}"{% endif %}.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

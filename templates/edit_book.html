@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card p-4 bg-dark text-white">
+    <h3>Edit Book - ID {{ book[0] }}</h3>
+    <form method="POST">
+
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" value="{{ book[1] }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">ISBN</label>
+        <input type="text" name="isbn" class="form-control" value="{{ book[2] }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select name="category" class="form-select" required>
+          <option value="" disabled>Select Category</option>
+          <option value="Fiction" {% if book[3]=='Fiction' %} selected {% endif %}>Fiction</option>
+          <option value="Non-Fiction" {% if book[3]=='Non-Fiction' %} selected {% endif %}>Non-Fiction</option>
+          <option value="Science" {% if book[3]=='Science' %} selected {% endif %}>Science</option>
+          <option value="History" {% if book[3]=='History' %} selected {% endif %}>History</option>
+          <option value="Documentary" {% if book[3]=='Documentary' %} selected {% endif %}>Documentary</option>
+          <option value="Biography" {% if book[3]=='Biography' %} selected {% endif %}>Biography</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Total Copies</label>
+        <input type="number" name="total_copies" class="form-control" value="{{ book[4] }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Author</label>
+        <input type="text" name="author" class="form-control" value="{{ book[5] }}" required>
+      </div>
+
+      <button type="submit" class="btn btn-warning">Update Book</button>
+      <a href="/view-books" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

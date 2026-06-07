@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+  
+
+  <h2><i class="bi bi-plus-circle"></i> Add New Book</h2>
+  
+  <div class="card shadow-sm border-0 mt-3">
+    <div class="card-body p-4">
+      <form method="POST" action="/add-book">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Book Title</label>
+          <input type="text" name="title" class="form-control form-control-lg" required>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">ISBN</label>
+            <input type="text" name="isbn" class="form-control form-control-lg" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">Total Copies</label>
+            <input type="number" name="total_copies" class="form-control form-control-lg" min="1" value="1" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Author</label>
+          <input type="text" name="author" class="form-control form-control-lg" required>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Category</label>
+          <select name="category" class="form-select form-select-lg" required>
+            <option value="">Select Category</option>
+            <option>Fiction</option>
+            <option>Non-Fiction</option>
+            <option>Science</option>
+            <option>History</option>
+            <option>Biography</option>
+          </select>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary btn-lg">Add Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

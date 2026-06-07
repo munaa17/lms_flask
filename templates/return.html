@@ -1,0 +1,47 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Return Book{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 fw-bold"><i class="bi bi-arrow-90deg-up"></i> Return Books</h2>
+
+  {% if books %}
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-3">Borrow ID</th>
+            <th>Book Title</th>
+            <th>Borrowed By</th>
+            <th>Borrow Date</th>
+            <th class="text-center pe-3">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for borrow_id, title, full_name, borrow_date in books %}
+          <tr>
+            <td class="ps-3 fw-semibold">{{ borrow_id }}</td>
+            <td>{{ title }}</td>
+            <td>{{ full_name }}</td>
+            <td>{{ borrow_date.strftime('%Y-%m-%d') }}</td>
+            <td class="text-center pe-3">
+              <form method="POST" style="display:inline;">
+                <input type="hidden" name="borrow_id" value="{{ borrow_id }}">
+                <button type="submit" class="btn btn-sm btn-success">Return</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-info">No books currently borrowed</div>
+  {% endif %}
+</div>
+{% endblock %}

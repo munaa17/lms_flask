@@ -1,0 +1,124 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    .sidebar {
+      width: 250px;
+      background: linear-gradient(180deg, #4e73df 0%, #224abe 100%);
+      transition: all 0.3s;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    }
+    .nav-link {
+      transition: all 0.2s;
+      color: #e3e6f0 !important;
+    }
+    .nav-link:hover {
+      background: rgba(255,255,255,0.15);
+      color: white !important;
+      transform: translateX(4px);
+    }
+    .nav-link.active {
+      background: rgba(255,255,255,0.25) !important;
+      color: white !important;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+    }
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        z-index: 1040;
+        left: -250px;
+      }
+      .sidebar.show {
+        left: 0;
+      }
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 1030;
+      }
+      .overlay.show { display: block; }
+    }
+  </style>
+</head>
+<body>
+    
+
+<div class="container mt-3">
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ 'success' if category=='success' else 'danger' }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+</div>
+<div class="d-flex">
+ 
+  <!-- Overlay for mobile -->
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <!-- Sidebar -->
+  <nav class="sidebar d-flex flex-column p-3 vh-100" id="sidebar">
+    <a href="/dashboard" class="d-flex align-items-center mb-4 text-decoration-none">
+      <span style="font-size: 28px;">📚</span>
+      <span class="ms-2 fs-5 fw-bold text-white">LMS</span>
+    </a>
+
+    <ul class="nav nav-pills flex-column mb-auto gap-2">
+      <li><a href="/dashboard" class="nav-link rounded-3 py-2 px-3 {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a></li>
+      <li><a href="/view-books" class="nav-link rounded-3 py-2 px-3 {% if request.path == '/books' %}active{% endif %}">📖 Books</a></li>
+      <li><a href="/add-book" class="nav-link rounded-3 py-2 px-3 {% if request.path == '/add-book' %}active{% endif %}">➕ Add Book</a></li>
+      <li><a href="/return" class="nav-link rounded-3 py-2 px-3 {% if request.path == '/return' %}active{% endif %}">↩️ Return</a></li>
+      <li><a href="/fines" class="nav-link rounded-3 py-2 px-3 {% if request.path == '/fines' %}active{% endif %}">💰 Fines</a></li>
+      <li><a href="/add-user" class="nav-link rounded-3 py-2 px-3 {% if request.path == '/add-user' %}active{% endif %}">👤 Add User</a></li>
+      
+
+<div class="mt-4">
+  <a href="/logout" class="nav-link text-danger rounded-3 py-2 px-3">
+    🚪 Logout
+  </a>
+</div>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="flex-grow-1" style="background: #f8f9fc;">
+    <!-- Top Navbar for mobile -->
+    <nav class="navbar navbar-dark d-md-none" style="background: #4e73df;">
+      <div class="container-fluid">
+        <button class="btn btn-outline-light border-0" onclick="toggleSidebar()">☰</button>
+        <span class="navbar-brand mb-0 h5 fw-bold">LMS</span>
+      </div>
+    </nav>
+
+    <div class="p-4">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('show');
+  document.getElementById('overlay').classList.toggle('show');
+}
+</script>
+{% block scripts %}{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
