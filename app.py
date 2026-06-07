@@ -1,10 +1,10 @@
+import os
 from flask import Flask, render_template, request, redirect, session, abort
 from functools import wraps
 import oracledb # <-- changed from cx_Oracle
 
 app = Flask(__name__)
-app.config['SERVER_NAME'] = None
-app.secret_key = 'your_secret_key_here'
+app.secret_key = os.environ.get('SECRET_KEY', 'your_secret_key_here')
 
 def get_db_connection():
     return oracledb.connect(
